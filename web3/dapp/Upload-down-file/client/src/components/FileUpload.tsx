@@ -3,14 +3,14 @@ import { uploadFile, type UploadProgress } from "../utils/fileUpload";
 import { downloadFileAndSave } from "../utils/fileDownload";
 import { useEffect } from "react";
 import { createPublicClient, http } from "viem";
-import { chain991 } from "../constants/customChain";
+import { chain991, smartFallbackTransport } from "../constants/customChain";
 import { contracts } from "../constants/contracts";
 // Định nghĩa bên ngoài để tránh re-render
 const MAX_FILE_SIZE = 2 * 1024 * 1024 * 1024;
 
 const publicClient = createPublicClient({
   chain: chain991,
-  transport: http(),
+  transport: smartFallbackTransport,
 });
 
 const formatFileSize = (bytes: number): string => {

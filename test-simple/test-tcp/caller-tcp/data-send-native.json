@@ -1,9 +1,9 @@
 [
     {
         "action": "send",
-        "contract": "0x781E6EC6EBDCA11Be4B53865a34C0c7f10b6da6e",
+        "contract": "0x7f31406D2D5cc34cd4D0851350714043Ea532663",
         "method": "",
         "input_data": "",
-        "amount": "1000000000000000000000"
+        "amount": "10000000000000000000000"
     }
 ]

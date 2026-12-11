@@ -1,17 +1,17 @@
 import { createPublicClient, createWalletClient, http, type Hex, decodeEventLog, keccak256, stringToHex } from "viem";
 import { privateKeyToAccount, sign } from "viem/accounts";
 import { contracts, privateKey } from "../constants/contracts";
-import { chain991, DOWNLOAD_SERVER_1, DOWNLOAD_SERVER_2 } from "../constants/customChain";
+import { chain991, smartFallbackTransport, DOWNLOAD_SERVER_1, DOWNLOAD_SERVER_2 } from "../constants/customChain";
 
 const publicClient = createPublicClient({
   chain: chain991,
-  transport: http(),
+  transport: smartFallbackTransport,
 });
 
 const account = privateKeyToAccount(`0x${privateKey}` as Hex);
 const walletClient = createWalletClient({
   chain: chain991,
-  transport: http(),
+  transport: smartFallbackTransport,
   account,
 });
 

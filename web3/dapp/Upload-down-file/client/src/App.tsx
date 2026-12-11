@@ -1,7 +1,7 @@
 import { useEffect } from "react";
 import { createPublicClient, http, type Abi, type Hex } from "viem";
 import { privateKeyToAccount } from "viem/accounts";
-import { chain991 } from "./constants/customChain";
+import { chain991, smartFallbackTransport } from "./constants/customChain";
 import { contracts, privateKey } from "./constants/contracts";
 import FileUpload from "./components/FileUpload";
 import WtTestPanel from "./components/WtTestPanel";
@@ -9,7 +9,7 @@ import { downloadFileAndSave } from "./utils/fileDownload";
 
 const publicClient = createPublicClient({
   chain: chain991,
-  transport: http(),
+  transport: smartFallbackTransport,
 });
 
 const account = privateKeyToAccount(`0x${privateKey}` as Hex);
